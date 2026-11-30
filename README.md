@@ -1,9 +1,5 @@
 # Prem Dusara Digital Canvas
 
-MASTER PROMPT — RECREATE REFERENCE WEBSITE
-
-Reference URL: https://premdusara-website.vercel.app/
-
 OBJECTIVE
 
 Analyze the reference website and recreate it as a complete, responsive, fully functional website.
@@ -11,30 +7,6 @@ Analyze the reference website and recreate it as a complete, responsive, fully f
 The reference website is the primary source of truth for the design. Your goal is to reproduce its actual visual appearance and user experience as closely as possible.
 
 Do not redesign it, reinterpret it, or replace its layout with a generic portfolio template.
-
-1. FIRST ANALYZE THE REFERENCE WEBSITE
-
-Before writing code:
-
-Visit and inspect the reference URL.
-
-Analyze the homepage and every accessible internal page.
-
-Identify the navigation structure.
-
-Observe typography, font sizes, font weights and spacing.
-
-Identify the color palette and background colors.
-
-Study image sizes, aspect ratios, cropping and placement.
-
-Inspect hover effects, transitions and scrolling behavior.
-
-Observe mobile and desktop layouts.
-
-Identify all buttons, links, menus, interactive elements and animations.
-
-Use the reference website to determine the actual content and structure. Do not assume that the page descriptions or sample content in this prompt are more accurate than the reference.
 
 2. DESIGN REPLICATION
 
