@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { useState, type CSSProperties } from "react";
+import { motion, type MotionStyle } from "framer-motion";
+import { useState } from "react";
 import { projects } from "../data/projects";
 import { shufflePlacements, workMeta, type Placement } from "../data/layout";
 
@@ -39,7 +39,7 @@ function WorkPage() {
                 "--row-md": pl.md.row,
                 "--col-lg": pl.lg.col,
                 "--row-lg": pl.lg.row,
-              } as CSSProperties;
+              } as unknown as MotionStyle;
               return (
                 <motion.div key={p.slug} layout transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="work-tile" style={style}>
                   <Link
