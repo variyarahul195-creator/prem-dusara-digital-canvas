@@ -30,6 +30,11 @@
  */
 
 @theme inline {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-gray: var(--gray);
+  --color-gray-light: var(--gray-light);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,13 +79,21 @@
 
 :root {
   --radius: 0.625rem;
+  --ink: oklch(0 0 0);
+  --paper: oklch(1 0 0);
+  --gray: oklch(0.6268 0 0);
+  --gray-light: oklch(0.8452 0 0);
+  --page-padding: clamp(24px, 5vw, 64px);
+  --header-height: 72px;
+  --header-top-spacing: 42px;
+  --header-total-height: calc(var(--header-top-spacing) + var(--header-height));
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0 0 0);
   --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
@@ -99,7 +112,7 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-foreground: oklch(0 0 0);
   --sidebar-primary: oklch(0.208 0.042 265.755);
   --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
   --sidebar-accent: oklch(0.968 0.007 247.896);
@@ -110,7 +123,7 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
+  --background: oklch(0 0 0);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
@@ -149,8 +162,57 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-padding: 20px;
+    --header-height: 56px;
+    --header-top-spacing: 20px;
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@utility animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+/* Work mosaic: tiles placed by CSS variables set per tile. */
+.work-mosaic {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.work-tile {
+  grid-column: var(--col-sm);
+  grid-row: var(--row-sm);
+}
+@media (min-width: 768px) {
+  .work-mosaic {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .work-tile {
+    grid-column: var(--col-md);
+    grid-row: var(--row-md);
+  }
+}
+@media (min-width: 1024px) {
+  .work-mosaic {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    max-width: min(1440px, calc((100svh - var(--header-total-height) - 90px) / 3 * 5 / 7 * 8 + 84px));
+  }
+  .work-tile {
+    grid-column: var(--col-lg);
+    grid-row: var(--row-lg);
   }
 }
