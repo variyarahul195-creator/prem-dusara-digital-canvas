@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const nav = [
   { label: "work", to: "/work" as const },
@@ -19,14 +20,19 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", closeOnEscape);
     };
   }, [open]);
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex h-(--header-total-height) items-center justify-between gap-4 px-(--page-padding) pt-(--header-top-spacing) text-paper mix-blend-difference">
+      <header className={`${open ? "fixed" : "absolute"} inset-x-0 top-0 z-50 flex h-(--header-total-height) items-center justify-between gap-4 px-(--page-padding) pt-(--header-top-spacing) font-sans text-paper mix-blend-difference`}>
         <Link to="/" className="shrink-0 transition-opacity hover:opacity-70" aria-label="Prem Dusara home">
           <span className="block whitespace-nowrap text-lg font-bold uppercase tracking-tight sm:text-xl">
             Prem Dusara
@@ -47,10 +53,12 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => setOpen((o) => !o)}
-          className="flex items-center justify-center p-1 transition-opacity hover:opacity-70 md:hidden"
+          className="size-11 rounded-none p-1 text-inherit transition-opacity hover:bg-transparent hover:text-inherit hover:opacity-70 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-site-nav"
           aria-label={open ? "Close navigation" : "Open navigation"}
@@ -63,7 +71,7 @@ export function Header() {
               className={`absolute left-0 h-[1.5px] w-6 bg-current transition-all duration-300 ease-in-out ${open ? "bottom-1/2 translate-y-1/2 -rotate-45" : "bottom-0"}`}
             />
           </span>
-        </button>
+        </Button>
       </header>
       <div
         id="mobile-site-nav"
@@ -79,7 +87,7 @@ export function Header() {
                   {...(item.hash ? { hash: item.hash } : {})}
                   tabIndex={open ? 0 : -1}
                   onClick={() => setOpen(false)}
-                  className="block text-[clamp(2.25rem,10vw,3.5rem)] font-bold capitalize leading-[1.05] tracking-[-0.02em] transition-opacity hover:opacity-70"
+                  className="block text-4xl font-bold capitalize leading-[1.05] transition-opacity hover:opacity-70 sm:text-5xl"
                 >
                   {item.label}
                 </Link>

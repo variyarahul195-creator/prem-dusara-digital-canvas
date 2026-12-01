@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Self-host the reference typeface through Fontsource CSS imports so typography does not depend on external font requests.
+- Keep the site header absolutely positioned over page openings; pin it only while the mobile menu is open so navigation can still be closed.

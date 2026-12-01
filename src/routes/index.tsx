@@ -32,6 +32,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Films, commercials and creative direction by Prem Dusara." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: `${ASSET}/Tarang.D13k5Vbx_2tYzJ3.webp` },
+      { name: "twitter:image", content: `${ASSET}/Tarang.D13k5Vbx_2tYzJ3.webp` },
     ],
   }),
   component: Index,
